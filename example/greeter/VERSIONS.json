@@ -1,0 +1,11 @@
+{
+  "greeter": [
+    {
+      "version": "1.0.0",
+      "hash": "605718ff87ccb284",
+      "level": "initial",
+      "date": "2026-12-11",
+      "reason": "Initial tracked version of example greeter."
+    }
+  ]
+}

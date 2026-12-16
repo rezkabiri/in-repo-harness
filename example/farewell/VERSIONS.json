@@ -1,0 +1,11 @@
+{
+  "farewell": [
+    {
+      "version": "1.0.0",
+      "hash": "37da31cfbdc0caa0",
+      "level": "initial",
+      "date": "2026-12-11",
+      "reason": "Initial tracked version of example farewell."
+    }
+  ]
+}

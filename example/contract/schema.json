@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExampleMessage",
+  "type": "object",
+  "required": [
+    "kind",
+    "recipient",
+    "message"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "greeting",
+        "farewell"
+      ]
+    },
+    "recipient": {
+      "type": "string",
+      "minLength": 1
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

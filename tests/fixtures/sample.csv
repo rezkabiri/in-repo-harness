@@ -1,0 +1,3 @@
+id,recipient,expected_kind
+1,Ada,greeting
+2,Grace,farewell

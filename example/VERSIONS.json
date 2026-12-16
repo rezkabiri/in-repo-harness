@@ -1,0 +1,15 @@
+{
+  "app": [
+    {
+      "version": "1.0.0",
+      "hash": "b4a0a1642c1d1275",
+      "level": "initial",
+      "date": "2026-12-11",
+      "reason": "Initial tracked version of example app group.",
+      "components": {
+        "greeter": "1.0.0",
+        "farewell": "1.0.0"
+      }
+    }
+  ]
+}

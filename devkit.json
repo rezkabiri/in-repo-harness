@@ -1,0 +1,70 @@
+{
+  "_comment": "Unified Developer Guardrails & PM/TPM configuration. Delete the example/ entries when installing into a real project.",
+  "protected": [
+    {
+      "glob": "example/contract/**",
+      "reason": "Shared output contract (AGENTS.md mandate 1)."
+    }
+  ],
+  "data_policy": {
+    "max_bytes": 1000000,
+    "allowed": [
+      "tests/fixtures/**"
+    ],
+    "grandfathered": "devkit/data_grandfathered.txt"
+  },
+  "secrets_policy": {
+    "allowed": [
+      "tests/fixtures/**",
+      ".env.example"
+    ]
+  },
+  "semver": {
+    "base_ref": "origin/main",
+    "components": {
+      "greeter": {
+        "paths": [
+          "example/greeter"
+        ],
+        "params": {
+          "model": "small-1",
+          "temperature": 0
+        },
+        "map": "example/greeter"
+      },
+      "farewell": {
+        "paths": [
+          "example/farewell"
+        ],
+        "map": "example/farewell"
+      }
+    },
+    "groups": {
+      "app": {
+        "components": [
+          "greeter",
+          "farewell"
+        ],
+        "map": "example"
+      }
+    },
+    "shared": [
+      "example/contract"
+    ],
+    "unhashed": [
+      "CHANGELOG.md"
+    ]
+  },
+  "pm": {
+    "stage": 1,
+    "enabled": [
+      "meeting_notes",
+      "open_questions"
+    ],
+    "docs_dir": "docs",
+    "graph_path": "pm/graph.json",
+    "eval_log": "evals/EVAL_LOG.jsonl",
+    "eval_kpis": [],
+    "context_path": "docs/PM_CONTEXT.md"
+  }
+}

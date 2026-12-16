@@ -1,0 +1,4 @@
+# Legacy tracked data files grandfathered when the no-data-in-git policy was adopted.
+# Format: one repo-relative POSIX path per line. Blank lines and '#' comments are ignored.
+# Policy: this list may only shrink. Move files to versioned object storage with a manifest,
+# run `git rm --cached <path>`, gitignore the local path, and delete its line here.

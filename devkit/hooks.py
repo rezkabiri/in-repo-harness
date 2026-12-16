@@ -16,19 +16,6 @@ if str(_KIT_ROOT) not in sys.path:
     sys.path.insert(0, str(_KIT_ROOT))
 
 from devkit.config import get_root, load_config, match_glob  # noqa: E402
-from devkit.data_policy import (  # noqa: E402
-    check_staged as data_check_staged,
-    check_tracked as data_check_tracked,
-    check_would_add as data_check_would_add,
-    extract_git_add_args,
-    find_git_subcommands,
-)
-from devkit.secrets_policy import (  # noqa: E402
-    check_staged as secrets_check_staged,
-    check_tracked as secrets_check_tracked,
-    check_would_add as secrets_check_would_add,
-)
-from devkit.semver import git_ref_exists  # noqa: E402
 
 VALID_CHECKS = frozenset({"protected", "versions", "data", "secrets"})
 _MAX_SUMMARY_ITEMS = 5
@@ -141,6 +128,8 @@ def check_versions(norm: dict[str, str], root: Path) -> str | None:
 
     cmd = [sys.executable, "-m", "devkit.semver", "check"]
     if "git push" in command:
+        from devkit.semver import git_ref_exists
+
         base_ref = semver_cfg.get("base_ref") or "origin/main"
         if git_ref_exists(base_ref, root):
             cmd.extend(["--against", base_ref])
@@ -168,6 +157,14 @@ def check_data(norm: dict[str, str], root: Path) -> str | None:
     command = norm["command"]
     if not command:
         return None
+
+    from devkit.data_policy import (
+        check_staged as data_check_staged,
+        check_tracked as data_check_tracked,
+        check_would_add as data_check_would_add,
+        extract_git_add_args,
+        find_git_subcommands,
+    )
 
     add_arg_lists = extract_git_add_args(command)
     subcommands = find_git_subcommands(command)
@@ -209,6 +206,13 @@ def check_secrets(norm: dict[str, str], root: Path) -> str | None:
     command = norm["command"]
     if not command:
         return None
+
+    from devkit.data_policy import extract_git_add_args, find_git_subcommands
+    from devkit.secrets_policy import (
+        check_staged as secrets_check_staged,
+        check_tracked as secrets_check_tracked,
+        check_would_add as secrets_check_would_add,
+    )
 
     add_arg_lists = extract_git_add_args(command)
     subcommands = find_git_subcommands(command)

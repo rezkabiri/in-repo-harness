@@ -143,17 +143,17 @@ All skills are written agent-neutrally and stored byte-identically in both `.age
 | [`version-components`](.agents/skills/version-components/SKILL.md) | Implemented | Record, reconcile, and confirm content-hashed semantic versions (`major`/`minor`/`patch`) in `VERSIONS.json` judged strictly by **effect on outputs**. Load before committing component changes or after a merge/rebase conflict in `VERSIONS.json`. |
 | [`data-out-of-git`](.agents/skills/data-out-of-git/SKILL.md) | Implemented | Keep datasets, source documents, model outputs, and large files out of git using versioned object-storage prefixes, `DATA_MANIFEST.json`, SHA-256 fetch scripts, and tiny synthetic fixtures. Load before adding data files or when `data_policy` flags a violation. |
 
-### Self-Evolving In-Repo PM/TPM Skills (Phase 2 — Specified in [`specs/PM_TPM_SPEC.md`](specs/PM_TPM_SPEC.md))
+### Self-Evolving In-Repo PM/TPM Skills (Phase 2 — Implemented; spec in [`specs/PM_TPM_SPEC.md`](specs/PM_TPM_SPEC.md))
 
 | Skill | Status | Stage Active | Purpose & When to Load |
 | :--- | :--- | :--- | :--- |
-| `meeting-notes-todo` | Phase 2 (Planned) | Stage 1+ | **Stage A Intake:** Faithfully distil raw meeting notes, transcripts, or call summaries into `<source-stem>-todo.md` ("distil, do not design"), separating *Agreed* vs. *Implied* items with a human review checkpoint for transcript gaps. |
-| `pm-reconcile` | Phase 2 (Planned) | Stage 2+ | **Stage B Intake:** Walk `pm/graph.json` to reconcile verified todos or ad-hoc Slack/email feedback into `REQUIREMENTS.md`, `EDGE_CASES.md`, `ADR.md`, and `OPEN_QUESTIONS.md` (new `REQ`, branch `EC`, reinforce, or flag `conflicts_with`/`supersedes`). |
-| `pm-frame-build` | Phase 2 (Planned) | Stage 2+ | **Pre-Build Framing:** Query `pm/graph.json` blast radius, active `EC-NNN`s, and `devkit.json` `protected` paths to generate an ephemeral 5-point Build Brief before writing code. |
-| `pm-audit-drift` | Phase 2 (Planned) | Stage 3+ | **Ask → Code → Verification Audit:** Strictly read-only two-layer audit combining deterministic `pm_graph.py audit` with semantic inspection of code, prompts, schemas, and tests (`Aligned & Verified`, `Implemented, Unverified`, `Drifted / Partial`, `Unimplemented`, `Shadow Behavior`). |
-| `pm-eval-track` | Phase 2 (Planned) | Stage 3+ | **Eval Trajectory Tracking:** Stamp clean, `semver`-mapped milestone eval runs into append-only `evals/EVAL_LOG.jsonl`, diff metric & `EC-NNN` slice deltas, and warn loudly if dataset version, manifest SHA, or evaluator version changed. |
-| `pm-sync-brief` | Phase 2 (Planned) | Stage 4+ (or on demand) | **Stakeholder Sync Pre-Read:** Synthesize `minor`/`major` behavioral changes (filtering out internal `patch` refactors), eval deltas, blocking `OQ-NNN`s/`conflicts_with`, and unverified risks into an ephemeral 4-section brief. |
-| `pm-evolve` | Phase 2 (Planned) | Stage 1+ | **Self-Evolution Retro:** Inspect recent git history, ADRs, edge cases, and eval diffs to propose a reviewable diff upgrading `devkit.json` (`pm` stage, KPIs, `protected` paths), `docs/PM_CONTEXT.md`, or `AGENTS.md`. |
+| [`meeting-notes-todo`](.agents/skills/meeting-notes-todo/SKILL.md) | Implemented | Stage 1+ | **Stage A Intake:** Faithfully distil raw meeting notes, transcripts, or call summaries into `<source-stem>-todo.md` ("distil, do not design"), separating *Agreed* vs. *Implied* items with a human review checkpoint for transcript gaps. |
+| [`pm-reconcile`](.agents/skills/pm-reconcile/SKILL.md) | Implemented | Stage 2+ | **Stage B Intake:** Walk `pm/graph.json` to reconcile verified todos or ad-hoc Slack/email feedback into `REQUIREMENTS.md`, `EDGE_CASES.md`, `ADR.md`, and `OPEN_QUESTIONS.md` (new `REQ`, branch `EC`, reinforce, or flag `conflicts_with`/`supersedes`). |
+| [`pm-frame-build`](.agents/skills/pm-frame-build/SKILL.md) | Implemented | Stage 2+ | **Pre-Build Framing:** Query `pm/graph.json` blast radius, active `EC-NNN`s, and `devkit.json` `protected` paths to generate an ephemeral 5-point Build Brief before writing code. |
+| [`pm-audit-drift`](.agents/skills/pm-audit-drift/SKILL.md) | Implemented | Stage 3+ | **Ask → Code → Verification Audit:** Strictly read-only two-layer audit combining deterministic `pm_graph.py audit` with semantic inspection of code, prompts, schemas, and tests (`Aligned & Verified`, `Implemented, Unverified`, `Drifted / Partial`, `Unimplemented`, `Shadow Behavior`). |
+| [`pm-eval-track`](.agents/skills/pm-eval-track/SKILL.md) | Implemented | Stage 3+ | **Eval Trajectory Tracking:** Stamp clean, `semver`-mapped milestone eval runs into append-only `evals/EVAL_LOG.jsonl`, diff metric & `EC-NNN` slice deltas, and warn loudly if dataset version, manifest SHA, or evaluator version changed. |
+| [`pm-sync-brief`](.agents/skills/pm-sync-brief/SKILL.md) | Implemented | Stage 4+ (or on demand) | **Stakeholder Sync Pre-Read:** Synthesize `minor`/`major` behavioral changes (filtering out internal `patch` refactors), eval deltas, blocking `OQ-NNN`s/`conflicts_with`, and unverified risks into an ephemeral 4-section brief. |
+| [`pm-evolve`](.agents/skills/pm-evolve/SKILL.md) | Implemented | Stage 1+ | **Self-Evolution Retro:** Inspect recent git history, ADRs, edge cases, and eval diffs to propose a reviewable diff upgrading `devkit.json` (`pm` stage, KPIs, `protected` paths), `docs/PM_CONTEXT.md`, or `AGENTS.md`. |
 
 ---
 
@@ -259,7 +259,11 @@ flowchart TD
     data_policy.py                        No-data-in-git classifier & CLI
     secrets_policy.py                     No-secrets-in-git scanner & CLI (zero secret leakage)
     hooks.py                              Unified dual-harness PreToolUse hook entry point
+    pm_graph.py                           Structured Markdown PM dependency graph compiler, blast-radius & audit CLI
+    eval_log.py                           Append-only milestone eval ledger (`EVAL_LOG.jsonl`), diff & summary CLI
     data_grandfathered.txt                Legacy tracked data files exempt on install (may only shrink)
+  scripts/
+    install.py                            Modular, idempotent, dual-harness installer CLI
   .claude/
     settings.json                         Claude Code PreToolUse hook wiring
     skills/<name>/SKILL.md                Claude Code skills
@@ -277,7 +281,8 @@ flowchart TD
     farewell/                             Component "farewell" (code + VERSIONS.json)
   specs/                                  Clean-room specifications for Guardrails, PM/TPM & future work
   tests/
-    test_repo_policies.py                 Repo-wide CI policy tests (kept on install)
+    test_repo_policies.py                 Repo-wide guardrail CI policy tests (kept on install)
+    test_pm_policies.py                   Repo-wide PM/TPM graph & eval ledger CI tests (kept on install)
     devkit/                               Unit & integration tests on scratch git repositories
     fixtures/sample.csv                   Tiny synthetic fixture allowed by data_policy
   .env.example                            Placeholder env template allowed by secrets_policy
@@ -315,29 +320,34 @@ echo '{"toolCall":{"name":"edit_file","args":{"Path":"example/contract/schema.js
 
 ## 6. Installing in a Target Repository
 
-*(An automated, idempotent à-la-carte installer `scripts/install.py` is planned for Phase 2; until then, follow these 7 manual steps.)*
+Use the automated, idempotent installer [`scripts/install.py`](scripts/install.py) to install all modules or pick them à la carte. It copies only the selected kit files and skills, safely merges `.claude/settings.json` and `.agents/hooks.json` without overwriting existing hooks, makes `devkit/hooks.py` executable, and preserves existing user-editable configs/templates unless `--force` is passed:
 
-1. **Copy the kit files into your target repository:**
-   - Copy `devkit/`, `AGENTS.md`, `docs/ADR.md`, `docs/OPEN_QUESTIONS.md`, `devkit.json`, and `tests/test_repo_policies.py`.
-   - Copy `.claude/skills/` and `.agents/skills/` (keep them byte-identical).
-   - **Merge** `.claude/settings.json` and `.agents/hooks.json` into any existing hook configs rather than overwriting them. Ensure `devkit/hooks.py` is executable (`chmod +x devkit/hooks.py`).
-   - *Single-agent teams:* If your team uses only Claude Code or only Antigravity, you may omit the other harness's folder and its corresponding hook tests.
-2. **Delete the example and its config entries:**
-   - Do not copy `example/` (or delete it if copied), and remove the `example/*` entries from `devkit.json`.
-3. **Configure `devkit.json`:**
+```bash
+# Full install (all guardrail + PM/TPM modules for both Claude Code and Antigravity)
+python3 scripts/install.py --target /path/to/repo --modules all --harnesses both
+
+# À-la-carte install (e.g., governance, semver, secrets, and PM/TPM for Claude Code only)
+python3 scripts/install.py --target /path/to/repo --modules governance semver secrets pm --harnesses claude
+```
+
+Available `--modules`: `all`, `governance`, `protected`, `semver`, `data-policy`, `secrets`, `pm`. Available `--harnesses`: `claude`, `antigravity`, `both`.
+
+### Post-Install Configuration
+
+1. **Configure `devkit.json`:**
    - Set your `protected` globs, `data_policy` allowed fixture patterns, `secrets_policy` allowed templates, `semver` components/groups/shared paths/`base_ref`, and `pm` settings.
-4. **Fill in the `AGENTS.md` placeholders:**
+2. **Fill in the `AGENTS.md` placeholders:**
    - Replace `<storage location>` (e.g., your GCS/S3 bucket) and adapt or drop any mandates your project does not adopt.
-5. **Record initial semantic versions (components first, then groups):**
+3. **Record initial semantic versions (components first, then groups):**
    ```bash
    python3 -m devkit.semver add <component> initial --reason "Initial baseline"
    python3 -m devkit.semver add <group> initial --reason "Initial baseline"
    ```
-6. **Seed the grandfathered data list (if legacy data files are already tracked):**
+4. **Seed the grandfathered data list (if legacy data files are already tracked):**
    ```bash
    python3 -m devkit.data_policy --paths-only > devkit/data_grandfathered.txt
    ```
-7. **Run the tests, restart Antigravity (if used), and commit:**
+5. **Run the tests, restart Antigravity (if used), and commit:**
    ```bash
    python3 -m unittest discover -s tests -v
    ```
@@ -394,12 +404,28 @@ python3 -m devkit.secrets_policy --staged                       # Scan staged bl
 python3 -m devkit.secrets_policy --would-add -- <paths...>      # Scan files git add would stage
 ```
 
+### PM/TPM Graph (`devkit.pm_graph`)
+```bash
+python3 -m devkit.pm_graph build                                # Compile structured Markdown docs into pm/graph.json
+python3 -m devkit.pm_graph check                                # Validate Markdown metadata, graph integrity & freshness
+python3 -m devkit.pm_graph blast-radius <ID>                    # Show transitive dependents & affected components for a node
+python3 -m devkit.pm_graph audit                                # Run check, verify Verified-By paths & flag UNVERIFIED nodes
+```
+
+### Eval Ledger (`devkit.eval_log`)
+```bash
+python3 -m devkit.eval_log add --metrics <json-or-file> --dataset <name:version> --notes "..." [--slices <json-or-file>] [--related REQ-001,EC-002]
+python3 -m devkit.eval_log diff [<run-a> <run-b>]               # Diff two eval runs (defaults to previous vs. latest)
+python3 -m devkit.eval_log summary --write docs/EVALS.md        # Render Markdown evaluation trajectory table atomically
+python3 -m devkit.eval_log check                                # Validate EVAL_LOG.jsonl schema, unique run_ids & graph links
+```
+
 ### Test Suite
 ```bash
-python3 -m unittest discover -s tests -v                        # Run repository policy tests (8 tests)
-python3 -m unittest discover -s tests/devkit -v                 # Run kit unit, hook & integration tests (28 tests)
+python3 -m unittest discover -s tests -v                        # Run repository guardrail & PM/TPM policy tests (Phase 1 + Phase 2)
+python3 -m unittest discover -s tests/devkit -v                 # Run kit unit, hook & integration tests (Phase 1 + Phase 2)
 # Or, if pytest is installed:
-pytest                                                          # Discovers and runs all 36 tests
+pytest                                                          # Discovers and runs the full Phase 1 + Phase 2 test suite
 ```
 
 ---

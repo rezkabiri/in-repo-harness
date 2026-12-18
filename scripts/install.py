@@ -538,6 +538,7 @@ def install(
         copy_once("tests/test_repo_policies.py", overwrite=force)
 
     if "secrets" in mod_set:
+        copy_once("devkit/data_policy.py", overwrite=True)
         copy_once("devkit/secrets_policy.py", overwrite=True)
         copy_once(".env.example", overwrite=force)
         copy_once("tests/test_repo_policies.py", overwrite=force)

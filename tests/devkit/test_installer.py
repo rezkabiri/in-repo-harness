@@ -209,8 +209,10 @@ class TestInstaller(unittest.TestCase):
             self.assertTrue((target / "devkit" / "config.py").is_file())
             self.assertTrue((target / "devkit" / "hooks.py").is_file())
             self.assertTrue((target / "devkit" / "secrets_policy.py").is_file())
+            self.assertTrue((target / "devkit" / "data_policy.py").is_file())
+            self.assertFalse((target / "devkit" / "data_grandfathered.txt").exists())
+            self.assertFalse((target / ".agents" / "skills" / "data-out-of-git").exists())
             self.assertFalse((target / "devkit" / "semver.py").exists())
-            self.assertFalse((target / "devkit" / "data_policy.py").exists())
             self.assertFalse((target / "devkit" / "pm_graph.py").exists())
             self.assertFalse((target / "AGENTS.md").exists())
 
@@ -287,6 +289,43 @@ class TestInstaller(unittest.TestCase):
             out_norm = json.loads(res_norm.stdout)
             self.assertEqual(out_norm["decision"], "ask")
             self.assertNotIn("reason", out_norm)
+
+    def test_standalone_secrets_subset_executes_from_agents_dir(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = _init_empty_git_repo(Path(tmp))
+            (target / ".env").write_text("SECRET_KEY=demo_placeholder\n", encoding="utf-8")
+
+            proc = _run_installer(target, "--modules", "secrets", "--harnesses", "antigravity")
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+
+            ag_data = json.loads((target / ".agents" / "hooks.json").read_text(encoding="utf-8"))
+            git_cmd = ag_data["devkit-git-checks"]["PreToolUse"][0]["hooks"][0]["command"]
+            self.assertTrue(git_cmd.endswith(" secrets"), git_cmd)
+
+            env = os.environ.copy()
+            env["DEVKIT_PYTHON"] = sys.executable
+            env["DEVKIT_ROOT"] = str(target)
+
+            add_event = {
+                "toolCall": {
+                    "name": "run_command",
+                    "args": {"CommandLine": "git add .env"},
+                },
+                "cwd": str(target),
+            }
+            res = subprocess.run(
+                ["/bin/sh", "-c", git_cmd],
+                cwd=str(target / ".agents"),
+                env=env,
+                input=json.dumps(add_event),
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            out = json.loads(res.stdout)
+            self.assertEqual(out["decision"], "force_ask")
+            self.assertIn("Potential secret in git", out.get("reason", ""))
+            self.assertNotIn("demo_placeholder", out.get("reason", ""))
 
 
 if __name__ == "__main__":

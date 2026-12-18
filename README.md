@@ -1,4 +1,4 @@
-# FDE Agent Dev Kit (`skills-for-fde`)
+# In-Repo Harness (`in-repo-harness`)
 
 ## Why This Is Needed
 
@@ -16,7 +16,7 @@ Written instructions alone get forgotten deep in a long context window, and catc
 
 ## What It Is
 
-`skills-for-fde` is a **portable, zero-dependency, dual-harness toolkit** of **agent skills, repository rules, `PreToolUse` hooks, and Python stdlib CLIs** designed to be dropped into any repository in any industry. It combines two tightly integrated layers:
+`in-repo-harness` is a **portable, zero-dependency, dual-harness toolkit** of **agent skills, repository rules, `PreToolUse` hooks, and Python stdlib CLIs** designed to be dropped into any repository in any industry. It combines two tightly integrated layers:
 
 1. **Developer Guardrails & MDLC Layer** — Enforces four core invariants (**Protected Paths**, **Content-Hashed Semantic Versioning**, **No Data in Git**, and **No Secrets in Git**) through a Three-Layer Defense-in-Depth Triad (`AGENTS.md` mandate + dual-harness `PreToolUse` hook + CI test).
 2. **Self-Evolving In-Repo PM/TPM Layer** — Manages stakeholder asks, requirements, edge cases, ADRs, drift audits, milestone eval trajectories, and sync pre-reads directly inside the repo. It starts lean on Day 1 and evolves progressively (Stages 1 → 4) as the project matures.
@@ -441,9 +441,9 @@ pytest                                                          # Discovers and 
 
 ## 10. How This Differs from Related FDE Resources
 
-`skills-for-fde` is designed to complement—not replace—other FDE and Google Cloud tooling:
+`in-repo-harness` is designed to complement—not replace—other FDE and Google Cloud tooling:
 
-- **`agents-cli` (`google-agents-cli`):** A Google Cloud + Agent Development Kit (ADK) lifecycle CLI and skills suite for scaffolding ADK projects (`scaffold create`/`enhance`), writing ADK agent code, running `adk eval`, deploying to Agent Runtime / Cloud Run / GKE, publishing to Gemini Enterprise, and configuring Cloud Trace / BigQuery observability. By contrast, `skills-for-fde` is framework-, cloud-, and domain-agnostic: it does not scaffold or deploy runtime agents, and instead provides day-to-day **in-repo developer guardrails** (`PreToolUse` hooks for protected paths, secrets, data, and content-hashed `semver` across parallel branches) plus a **self-evolving PM/TPM layer** (`pm/graph.json`, drift audits, eval ledger, and stakeholder sync briefs). Use `agents-cli` to build and deploy an ADK app, and install `skills-for-fde` *into* that repo to govern multi-FDE, multi-harness vibe coding over time.
-- **`cloud-ai-fde/fde-skills`:** Focuses on macro engagement-arc deliverables and standalone point skills (discovery, scoping, architecture proposals, and customer-facing artifacts across an engagement). `skills-for-fde` operates inside the active code repository every day—enforcing deterministic hooks and CI invariants while maintaining a living, graph-backed requirement, edge-case, and eval state as code and prompts evolve.
-- **`cloud-ai-fde/fde-alexandria`:** Serves as a cross-engagement prior-art knowledge base and collection of field reports for learning from past customer deliveries. `skills-for-fde` is not a reference library; it is an active, installable governance and PM/TPM harness that runs directly inside a single project repository during development.
-- **Customer engagement repositories (e.g., `citibank-kairos-ai-sales-companion`):** End-user enterprise AI applications built for a specific customer and domain. `skills-for-fde` is the reusable harness you install *into* those repositories via `scripts/install.py` so the FDE team keeps contracts, versions, data boundaries, eval trajectories, and stakeholder requirements aligned throughout delivery.
+- **`agents-cli` (`google-agents-cli`):** A Google Cloud + Agent Development Kit (ADK) lifecycle CLI and skills suite for scaffolding ADK projects (`scaffold create`/`enhance`), writing ADK agent code, running `adk eval`, deploying to Agent Runtime / Cloud Run / GKE, publishing to Gemini Enterprise, and configuring Cloud Trace / BigQuery observability. By contrast, `in-repo-harness` is framework-, cloud-, and domain-agnostic: it does not scaffold or deploy runtime agents, and instead provides day-to-day **in-repo developer guardrails** (`PreToolUse` hooks for protected paths, secrets, data, and content-hashed `semver` across parallel branches) plus a **self-evolving PM/TPM layer** (`pm/graph.json`, drift audits, eval ledger, and stakeholder sync briefs). Use `agents-cli` to build and deploy an ADK app, and install `in-repo-harness` *into* that repo to govern multi-FDE, multi-harness vibe coding over time.
+- **`cloud-ai-fde/fde-skills`:** Focuses on macro engagement-arc deliverables and standalone point skills (discovery, scoping, architecture proposals, and customer-facing artifacts across an engagement). `in-repo-harness` operates inside the active code repository every day—enforcing deterministic hooks and CI invariants while maintaining a living, graph-backed requirement, edge-case, and eval state as code and prompts evolve.
+- **`cloud-ai-fde/fde-alexandria`:** Serves as a cross-engagement prior-art knowledge base and collection of field reports for learning from past customer deliveries. `in-repo-harness` is not a reference library; it is an active, installable governance and PM/TPM harness that runs directly inside a single project repository during development.
+- **Customer engagement repositories (e.g., `citibank-kairos-ai-sales-companion`):** End-user enterprise AI applications built for a specific customer and domain. `in-repo-harness` is the reusable harness you install *into* those repositories via `scripts/install.py` so the FDE team keeps contracts, versions, data boundaries, eval trajectories, and stakeholder requirements aligned throughout delivery.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Modular, idempotent, dual-harness installer for the FDE Developer Guardrails & PM/TPM kit.
+"""Modular, idempotent, dual-harness installer for in-repo-harness (Developer Guardrails & PM/TPM).
 
 Zero external dependencies — Python 3.9+ standard library only.
 """
@@ -617,7 +617,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="install.py",
         description=(
-            "Modular, idempotent, dual-harness installer for Developer Guardrails & PM/TPM."
+            "Modular, idempotent, dual-harness installer for in-repo-harness (Developer Guardrails & PM/TPM)."
         ),
     )
     parser.add_argument(

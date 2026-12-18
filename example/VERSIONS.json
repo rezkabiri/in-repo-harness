@@ -10,6 +10,17 @@
         "greeter": "1.0.0",
         "farewell": "1.0.0"
       }
+    },
+    {
+      "version": "1.1.0",
+      "hash": "12928caf4fda3857",
+      "level": "minor",
+      "date": "2026-12-18",
+      "reason": "Update greeter prompt branding to in-repo-harness.",
+      "components": {
+        "greeter": "1.1.0",
+        "farewell": "1.0.0"
+      }
     }
   ]
 }

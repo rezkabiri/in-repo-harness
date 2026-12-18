@@ -1,1 +1,1 @@
-Hello, {recipient}! Welcome to the agent dev kit example.
+Hello, {recipient}! Welcome to the in-repo-harness example.

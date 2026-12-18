@@ -1,6 +1,6 @@
 # Developer Guardrails & MDLC Toolkit — Specification
 
-A clean-room, domain-agnostic specification for the **Developer Guardrails & MDLC** foundation of the FDE vibe-coding harness. It reconciles and unifies `AGENT_DEV_KIT_SPEC.md` and `DEV_WORKFLOW_SPEC.md` (Part I), adds **Rule D (No Secrets in Git)**, and pairs directly with `PM_TPM_SPEC.md` under one shared configuration file (`devkit.json`) and one unified dual-harness hook entry point (`devkit/hooks.py`).
+A clean-room, domain-agnostic specification for the **Developer Guardrails & MDLC** foundation of `in-repo-harness`. It reconciles and unifies `AGENT_DEV_KIT_SPEC.md` and `DEV_WORKFLOW_SPEC.md` (Part I), adds **Rule D (No Secrets in Git)**, and pairs directly with `PM_TPM_SPEC.md` under one shared configuration file (`devkit.json`) and one unified dual-harness hook entry point (`devkit/hooks.py`).
 
 It describes behaviour, file formats, commands, skills, and acceptance checks, not implementation code. Where it says **must**, the implementation must do it; where it says *may*, the choice is the implementer's.
 

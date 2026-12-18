@@ -1,5 +1,5 @@
 {
-  "_comment": "Unified Developer Guardrails & PM/TPM configuration. Delete the example/ entries when installing into a real project.",
+  "_comment": "Unified in-repo-harness configuration (Developer Guardrails & PM/TPM). Delete the example/ entries when installing into a real project.",
   "protected": [
     {
       "glob": "example/contract/**",

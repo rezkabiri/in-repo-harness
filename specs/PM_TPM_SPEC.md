@@ -1,6 +1,6 @@
 # In-Repo PM/TPM & Self-Evolving Skill System — Specification
 
-A clean-room, domain-agnostic specification for an **in-repo Product Manager / Technical Product Manager (PM/TPM) skill and tooling layer** built for Forward-Deployed Engineering (FDE) teams working with multiple AI coding harnesses (Claude Code, Antigravity, or both) on the same repository.
+A clean-room, domain-agnostic specification for the **in-repo Product Manager / Technical Product Manager (PM/TPM) skill and tooling layer** of `in-repo-harness`, built for Forward-Deployed Engineering (FDE) teams working with multiple AI coding harnesses (Claude Code, Antigravity, or both) on the same repository.
 
 It complements the **Developer Guardrails & MDLC** layer (`AGENT_DEV_KIT_SPEC.md` / `DEV_WORKFLOW_SPEC.md`) by closing the gap between **evolving stakeholder requirements, edge cases, eval trajectories, and what is actually implemented in code**—starting lean on Day 1 and evolving progressively as the repository matures.
 
